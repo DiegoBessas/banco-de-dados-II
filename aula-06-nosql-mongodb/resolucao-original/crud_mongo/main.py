@@ -1,0 +1,145 @@
+from banco import alunos
+
+
+def inserir():
+    print("\n=== CADASTRAR ALUNO ===")
+
+    nome = input("Nome: ")
+    idade = int(input("Idade: "))
+    curso = input("Curso: ")
+
+    aluno = {
+        "nome": nome,
+        "idade": idade,
+        "curso": curso
+    }
+
+    resultado = alunos.insert_one(aluno)
+
+    print("\nAluno cadastrado.")
+    print("ID:", resultado.inserted_id)
+
+
+def listar():
+
+    print("\n=== LISTA DE ALUNOS ===")
+
+    registros = alunos.find()
+
+    encontrou = False
+
+    for aluno in registros:
+
+        encontrou = True
+
+        print("---------------------")
+        print("ID:", aluno["_id"])
+        print("Nome:", aluno["nome"])
+        print("Idade:", aluno["idade"])
+        print("Curso:", aluno["curso"])
+
+    if not encontrou:
+        print("Nenhum aluno encontrado.")
+
+
+def buscar():
+
+    print("\n=== BUSCAR ALUNO ===")
+
+    nome = input("Digite o nome: ")
+
+    resultado = alunos.find({
+        "nome": nome
+    })
+
+    encontrou = False
+
+    for aluno in resultado:
+
+        encontrou = True
+
+        print("---------------------")
+        print("Nome:", aluno["nome"])
+        print("Idade:", aluno["idade"])
+        print("Curso:", aluno["curso"])
+
+    if not encontrou:
+        print("Aluno não encontrado.")
+
+
+def atualizar():
+
+    print("\n=== ATUALIZAR ALUNO ===")
+
+    nome = input("Aluno a alterar: ")
+
+    novo_curso = input("Novo curso: ")
+
+    resultado = alunos.update_one(
+        {"nome": nome},
+        {
+            "$set": {
+                "curso": novo_curso
+            }
+        }
+    )
+
+    if resultado.modified_count:
+        print("Atualizado com sucesso.")
+    else:
+        print("Aluno não encontrado.")
+
+
+def excluir():
+
+    print("\n=== EXCLUIR ALUNO ===")
+
+    nome = input("Nome do aluno: ")
+
+    resultado = alunos.delete_one({
+        "nome": nome
+    })
+
+    if resultado.deleted_count:
+        print("Aluno removido.")
+    else:
+        print("Aluno não encontrado.")
+
+
+def menu():
+
+    while True:
+
+        print("\n===== CRUD MONGODB =====")
+        print("1 - Inserir")
+        print("2 - Listar")
+        print("3 - Buscar")
+        print("4 - Atualizar")
+        print("5 - Excluir")
+        print("0 - Sair")
+
+        opcao = input("\nOpção: ")
+
+        if opcao == "1":
+            inserir()
+
+        elif opcao == "2":
+            listar()
+
+        elif opcao == "3":
+            buscar()
+
+        elif opcao == "4":
+            atualizar()
+
+        elif opcao == "5":
+            excluir()
+
+        elif opcao == "0":
+            break
+
+        else:
+            print("Opção inválida.")
+
+
+menu()

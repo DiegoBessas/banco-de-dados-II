@@ -1,0 +1,34 @@
+erDiagram
+    PACIENTE ||--o{ ATENDIMENTO : "realiza"
+    MEDICO ||--o{ ATENDIMENTO : "conduz"
+    ATENDIMENTO ||--|{ EXAME : "tem"
+    TIPO_EXAME ||--o{ EXAME : "classifica"
+
+    PACIENTE {
+        serial paciente_id PK
+        varchar nome
+        varchar telefone
+        varchar cidade
+    }
+    MEDICO {
+        serial medico_id PK
+        varchar nome
+    }
+    TIPO_EXAME {
+        serial tipo_exame_id PK
+        varchar nome
+        numeric valor
+    }
+    ATENDIMENTO {
+        serial atendimento_id PK
+        date data
+        int paciente_id FK
+        int medico_id FK
+    }
+    EXAME {
+        serial exame_id PK
+        int atendimento_id FK
+        int tipo_exame_id FK
+        varchar resultado
+        numeric preco
+    }
